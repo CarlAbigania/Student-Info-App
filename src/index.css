@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===== CSS Variables for Colors ===== */
+:root {
+  --primary-color: #3b82f6;
+  --primary-dark: #1e40af;
+  --secondary-color: #10b981;
+  --accent-color: #f59e0b;
+  --danger-color: #ef4444;
+}
+
+/* ===== Base Animations ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.8;
+  }
+}
+
+/* ===== Base Styles ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-slate-900 font-sans;
+  animation: fadeIn 0.6s ease-out;
+}
+
+/* ===== Utility Classes ===== */
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+.animate-slide-in-down {
+  animation: slideInDown 0.5s ease-out;
+}
+
+.animate-slide-in-up {
+  animation: slideInUp 0.6s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out;
+}
+
+.animate-shimmer {
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.transition-smooth {
+  @apply transition-all duration-300 ease-out;
+}
+
+/* ===== Custom Components ===== */
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2.5 bg-blue-600 text-white font-medium rounded-lg transition-smooth hover:bg-blue-700 active:scale-95 shadow-sm hover:shadow-md;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2.5 bg-slate-100 text-slate-900 font-medium rounded-lg transition-smooth hover:bg-slate-200 active:scale-95;
+  }
+
+  .btn-success {
+    @apply px-4 py-2.5 bg-emerald-600 text-white font-medium rounded-lg transition-smooth hover:bg-emerald-700 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2.5 bg-red-600 text-white font-medium rounded-lg transition-smooth hover:bg-red-700 active:scale-95;
+  }
+
+  .card {
+    @apply bg-white rounded-xl border border-slate-100 shadow-sm transition-smooth hover:shadow-md hover:border-slate-200;
+  }
+
+  .card-accent {
+    @apply bg-white rounded-xl border-2 border-transparent bg-clip-padding transition-smooth hover:shadow-md;
+  }
+
+  .input-field {
+    @apply px-4 py-2.5 border border-slate-200 rounded-lg focus:outline-none focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-smooth;
+  }
+
+  .gradient-primary {
+    @apply bg-gradient-to-br from-blue-600 to-blue-700;
+  }
+
+  .gradient-accent {
+    @apply bg-gradient-to-br from-emerald-500 to-teal-600;
+  }
+
+  .text-primary {
+    @apply text-blue-600;
+  }
+
+  .text-secondary {
+    @apply text-emerald-600;
+  }
+}
+
